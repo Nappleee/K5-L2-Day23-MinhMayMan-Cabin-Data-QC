@@ -6,14 +6,16 @@
 
 ## Phần việc và bằng chứng
 
-- Cài đặt quy tắc kiểm tra Hồ sơ và tích hợp toàn bộ `src/kiem_cabin.py`:
-  - **TODO-1 (`todo1_hoso_phieu`)**: chỉ kiểm phiếu cho `source == "real"` (bỏ `hoso_thieu_phieu_co_ban` để loại bỏ 21 cờ nhầm trên ảnh synthetic), kiểm đủ `thieu_phieu`, `phieu_khong_ton_tai`, `phieu_sai_nguoi`, `phieu_khong_hop_le` (6 ô tick, `nguoi_tick == "nguoi_tham_gia"`, `trang_thai != "da_rut"`).
-  - **TODO-2 (`todo2_hoso_chia_tap_ma_tran`)**: phát hiện `synth_trong_test`, `ro_ri_nguoi` giữa `train`/`test`, và đếm ma trận phủ clip thật `o_thieu` theo `muc_tieu.json`.
-  - **Danh tính nâng cao (`tuychon_danh_tinh_nang_cao`)**: bắt tên chữ thường, toạ độ GPS không kèm chữ `GPS`, biển số xe (`30A-512.34`), đồng thời tránh cờ nhầm ghi chú `"GPS tắt"`.
-- Kiểm tay bảng `manifest.csv`, `phieu_dong_y.csv`, `chia_tap.csv` cho **7 cờ Hồ sơ trọng yếu** (`I-022`–`I-028`) trong `ket-qua/issue_list.csv`.
-- Chạy kiểm thử toàn bộ script trên `luyen/CAB-L01` (đạt 40/40 bắt buộc, 5/5 điểm cộng), sinh `ket-qua/report_CAB-B01.csv` và tổng hợp Ô 4 trong `report/team/group_report.md`.
+Phạm vi theo `TEAM.md`: OMS cùng Nguyễn Nhật Minh; phụ trách I-007–I-014, kiểm chéo I-001–I-006 và soát hồ sơ nộp.
+
+- TODO-7 trong `src/kiem_cabin.py`: kiểm thiếu pose, `occluded+outside`, thiếu scope và đảo trái/phải ở vai/hông. Bằng chứng: I-007–I-010, ảnh tại `ket-qua/issue/oms_23.png`, `oms_26.png`, `oms_31.png`, `oms_28.png`.
+- OMS nâng cao: đối chiếu ghế trẻ em và person (I-011), dây không có căn cứ (I-012), phân biệt thiếu nhãn trẻ (I-013) với ghế trẻ em trống hợp lệ (I-014).
+- Report tái tạo có 9 cờ OMS mức cao; cả 9 đều có issue tương ứng. Tổng phần OMS có 20 cờ trên 40 ảnh.
 
 ## Điều rút ra
 
-- **Cờ nhầm do hiểu sai ngữ cảnh dữ liệu**: Ban đầu `hoso_thieu_phieu_co_ban` báo nhầm 21 cờ trên ảnh synthetic (vốn không có người thật nên không cần phiếu đồng ý), và regex `GPS` báo nhầm dòng ghi chú `"GPS tắt"`. Việc đối chiếu chặt với guideline và tách `source == "real"` cùng regex bắt đúng cặp số toạ độ đã đẩy precision phần bắt buộc lên 100% trên lô luyện.
-- **Lỗi có thể bỏ lọt ở hồ sơ**: Regex không thể bắt hết thông tin nhạy cảm viết dạng tự do (ví dụ biệt danh hoặc địa danh không kèm toạ độ), do đó vẫn cần bước rà soát thủ công ngẫu nhiên các dòng không bị cờ trước khi quyết định `Release`.
+Cùng cờ `ghe_tre_khong_tre` nhưng I-013 cần bổ sung person, còn I-014 giữ nguyên vì ghế trống. Không thể tự thêm box trẻ chỉ dựa vào việc có nhãn child_seat. Pose kiểm trái/phải theo ảnh; chỉ dùng vai/hông để kiểm hướng, tránh quy kết sai tay khi khoanh chéo.
+
+## Xác nhận trước nộp
+
+Đây là bản tổng hợp theo phân công và bằng chứng có sẵn trong repo. Thành viên cần xem lại bằng chứng, xác nhận phần việc thực tế và tự điền Ô 5 tại `local/tu_cham_2A202603351.csv` trước khi nộp riêng qua LMS.

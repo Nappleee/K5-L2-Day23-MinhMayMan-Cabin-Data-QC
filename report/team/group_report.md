@@ -4,7 +4,7 @@ Người lập: Nhóm MinhMayMan (Nguyễn Nhật Minh, Nguyễn Hồ Bắc, Đi
 
 ## 1. Máy quét gì
 
-Script `src/kiem_cabin.py` (đủ TODO-1 đến TODO-7 và 4 nhóm quy tắc nâng cao; đã đạt **100,0% precision, 100,0% recall (26/26 — 40/40đ)** phần bắt buộc và **100,0% recall (5/5)** phần điểm cộng trên lô luyện `luyen/CAB-L01`) chạy trên `lo/CAB-B01` xuất `ket-qua/report_CAB-B01.csv`:
+Script `src/kiem_cabin.py` (đủ TODO-1 đến TODO-7 và 4 nhóm quy tắc nâng cao; đã đạt **100,0% precision, 100,0% recall (26/26 — 40/40đ)** phần bắt buộc và **100,0% recall (5/5)** phần điểm cộng (precision 45,5%, có 6 cờ nhầm nâng cao; không đồng nghĩa được trọn điểm cộng) trên lô luyện `luyen/CAB-L01`) chạy trên `lo/CAB-B01` xuất `ket-qua/report_CAB-B01.csv`:
 
 | Phần | Số mục quét | Số cờ | Cờ mức cao |
 |---|---:|---:|---:|
@@ -16,10 +16,11 @@ Script `src/kiem_cabin.py` (đủ TODO-1 đến TODO-7 và 4 nhóm quy tắc nâ
 ## 2. Người xem gì
 - **Đã mở ảnh/video & bảng hồ sơ xác nhận**: **28 cờ** (ghi chi tiết trong `ket-qua/issue_list.csv`, mã `I-001` đến `I-028`).
   - **Cách chọn mẫu**: xác nhận **toàn bộ 9/9 cờ OMS mức `cao`** (`I-001`–`I-009`), cộng thêm 5 cờ OMS mức `tb`/`thap` (`I-010`–`I-014`), 7 cờ DMS có ảnh/biểu đồ EAR (`I-015`–`I-021`) và 7 cờ Hồ sơ trọng yếu về danh tính, phiếu đồng ý, chia tập (`I-022`–`I-028`).
-- **Trong 28 cờ đã kiểm**: **26 lỗi thật (`loi_that`)**, **2 ca hợp lệ (`hop_le`)** → **precision ước lượng = 92,9%** (26/28).
+- **Trong 28 cờ đã kiểm**: **26 lỗi thật (`loi_that`)**, **2 ca hợp lệ (`hop_le`)** → **tỷ lệ xác nhận lỗi trong mẫu đã chọn = 92,9%** (26/28). Mẫu ưu tiên cờ cao nên không dùng tỷ lệ này để suy ra precision toàn lô.
   - Hai ca hợp lệ điển hình: `I-014` (`oms 37 ann=242`, ghế trẻ em S4 thực sự trống) và `I-020` (`dms cab_1006 122-188`, `head=up` mặt ngửa khiến mũi cao hơn mắt — hợp lệ theo guideline).
   - Một ca "cờ đúng nhưng sửa khác chỗ": `I-017` (`dms cab_1003 154-171`, `ear_vs_nhan` — mở frame 160 thấy mắt vẫn mở rõ, đốm lóa trắng trên kính làm lệch landmark Bài 3, nên **giữ nguyên `eye=open`** và chấm lại điểm mắt trái 14–21).
-- **Mẫu kiểm tay ngoài cờ (ảnh/clip KHÔNG bị cờ)**: kiểm tra ngẫu nhiên **5 ảnh OMS không bị cờ** (ảnh 1, 2, 4, 5, 6 trong số 22 ảnh không cờ) và đối chiếu 10 dòng manifest sạch → phát hiện **0 lỗi nghiêm trọng**, ước lượng tỷ lệ lỗi lọt mức cao < 5% (vẫn có khả năng còn lỗi viền box lỏng hoặc trượt nhẹ 1–2 frame ở ranh giới sự kiện).
+- **Mẫu ngoài cờ cần kiểm bổ sung trước Release**: hiện có 22 ảnh OMS không bị cờ; chọn 5 ảnh (ví dụ 1, 2, 4, 5, 6) và 10 dòng manifest không bị cờ để người phụ trách mở xem, ghi khóa dòng và kết quả. Chưa có nhật ký kiểm mẫu này nên không kết luận tỷ lệ lỗi lọt <5%.
+- **Lượt đối chiếu ngày 2026-12-09**: report tái tạo khớp 71/71 dòng report có sẵn; 28/28 issue khớp phần/đối tượng/vị trí/mã quy tắc; đủ 9/9 cờ OMS cao; các đường dẫn ảnh bằng chứng đều tồn tại. Kết luận quan sát ảnh trong issue list được giữ từ phần nhóm đã làm; lượt này không thay thế việc mỗi người mở lại ảnh để xác nhận.
 
 ## 3. Rủi ro đã biết (nói thật phần còn lọt)
 - **Loại lỗi script không thấy được**:
@@ -48,3 +49,16 @@ Script `src/kiem_cabin.py` (đủ TODO-1 đến TODO-7 và 4 nhóm quy tắc nâ
   1. **Hồ sơ & Pháp lý**: gỡ bỏ ngay 5 clip thuộc `C021` (`da_rut`); cách ly các clip thiếu phiếu hoặc phiếu không hợp lệ (`C045`, `C026`, `cab_2033`, `cab_2275`, `cab_2094`) cho đến khi bổ sung/ký lại đúng; giả danh hoá tên file và xoá sạch GPS, biển số khỏi `manifest.csv`; chia lại `chia_tap.csv` để hết rò rỉ `P002` và đưa toàn bộ synthetic ra khỏi `test`; lên kế hoạch thu bổ sung 3 ô ma trận thiếu (ưu tiên `khau_trang × nang_gat`).
   2. **Nhãn OMS & DMS**: sửa toàn bộ 26 issue `loi_that` trong `ket-qua/issue_list.csv` (đặc biệt 9 lỗi OMS mức `cao`, các lỗi sự kiện/landmark DMS và ca lóa kính `I-017` sửa đúng điểm Bài 3).
   3. **Tái kiểm (Re-QC)**: sau khi Rework, chạy lại `python src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv` đảm bảo **0 cờ mức `cao`** và xác nhận lại mẫu ngẫu nhiên trước khi chuyển sang `Release`.
+
+## 5. Tái tạo kết quả
+
+Dùng Python trong môi trường đã cài `requirements.txt` (trên máy hiện tại: `.venv/Scripts/python.exe`):
+
+```sh
+python -m unittest discover -s tests -v
+python src/kiem_cabin.py luyen/CAB-L01 --out r_luyen.csv
+python src/cham_report.py r_luyen.csv luyen/dap_an_CAB-L01.csv
+python src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv
+```
+
+Lượt chạy ngày 2026-12-09: 18/18 test đạt, gồm 10 ca EAR; CAB-L01 có 47 cờ (31 lỗi riêng biệt trúng, 10 cờ trùng, 6 cờ nhầm nâng cao), phần bắt buộc 26/26. Điểm CAB-B01 và điểm cộng do Coach chấm trên dữ liệu chuẩn. Dữ liệu đầu vào `lo/` và `luyen/` được giữ nguyên.

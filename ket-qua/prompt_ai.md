@@ -8,7 +8,7 @@
    - `L["frames"][clip]`: danh sách dict đọc từ `dms/frames.csv` (đã sắp tăng dần theo `frame`), các cột `clip`, `frame`, `eye` (`open | half | closed | occluded`), 30 fps.
    - `L["diem"][(clip, frame)]`: danh sách dict đọc từ `dms/face_points.csv`, các cột `point_id`, `x`, `y`, `occluded`, `outside`.
    - Hàm có sẵn: `diem_dung_duoc(L, clip, frame)` trả về `{point_id: (x, y)}` cho điểm có toạ độ và `outside == "0"`; `ear_mat(diem, mat)` tính EAR 6/8 điểm; `runs(day_bool)` trả về các đoạn `(i0, i1)` liên tiếp `True`; `gop_frame(frames)` gộp các frame liền nhau.
-2. **Quy tắc (trích nguyên văn từ guideline Day 21 & Day 23)**:
+2. **Quy tắc áp dụng (theo quy ước Day 21 & Day 23 trong repo)**:
    - Xét riêng từng mắt `mattrai` (khoé 14–18, cặp đứng 15–21 và 17–19) và `matphai` (khoé 22–26, cặp đứng 23–29 và 25–27) theo từng clip.
    - Mức mắt mở chuẩn của từng mắt trong clip = **trung vị (median) EAR** trên tất cả các frame có `eye == "open"` và EAR hợp lệ của chính clip đó (không dùng ngưỡng cứng 0,2 vì người đeo kính có EAR mở thấp hơn).
    - Gắn cờ mọi đoạn liên tiếp **≥ 5 frame** có `eye == "open"` nhưng `EAR < 45% × median_open`.
@@ -57,3 +57,13 @@ Chạy kiểm thử trực tiếp hàm `todo4_dms_ear(L)` trong `src/kiem_cabin.
 3. **Kiểm chứng trên dữ liệu thật của bài**:
    - Lô luyện `CAB-L01`: bắt trúng `CAB-L01-009` (`cab_9004 142-159`), không cờ nhầm clip đeo kính.
    - Lô chấm `CAB-B01`: bắt 2 ca (`cab_1003 154-171` — mở ảnh phát hiện lỗi landmark do lóa kính, giữ nguyên `eye=open`; `cab_1004 92-109` — mở ảnh xác nhận lỗi nhãn `eye=open` trong khi mắt nhắm hẳn).
+
+## 4. Kiểm thử có thể chạy lại
+
+Mười ca trong bảng được cài tại `tests/test_ear.py`; dựng tọa độ mắt tổng hợp rồi gọi trực tiếp `todo4_dms_ear`, không đọc ảnh/video và không chỉ mock kết quả EAR.
+
+```sh
+python -m unittest discover -s tests -p test_ear.py -v
+```
+
+Chạy lại ngày 2026-12-09: **10/10 test đạt**. BAD-1…BAD-5 mỗi ca sinh đúng một cờ và đúng khoảng frame; GOOD-1…GOOD-5 không sinh cờ. Đây là kết quả chạy lại để kiểm chứng các ca đã mô tả, không phải bằng chứng về lịch sử viết prompt trước đó.
