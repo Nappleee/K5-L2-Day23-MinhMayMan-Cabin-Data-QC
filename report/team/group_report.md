@@ -4,7 +4,7 @@ Người lập: Nhóm MinhMayMan (Nguyễn Nhật Minh, Nguyễn Hồ Bắc, Đi
 
 ## 1. Máy quét gì
 
-Script `src/kiem_cabin.py` (đủ TODO-1 đến TODO-7 và 4 nhóm quy tắc nâng cao; đã đạt **100,0% precision, 100,0% recall (26/26 — 40/40đ)** phần bắt buộc và **100,0% recall (5/5)** phần điểm cộng (precision 45,5%, có 6 cờ nhầm nâng cao; không đồng nghĩa được trọn điểm cộng) trên lô luyện `luyen/CAB-L01`) chạy trên `lo/CAB-B01` xuất `ket-qua/report_CAB-B01.csv`:
+Script `src/kiem_cabin.py` (đủ TODO-1 đến TODO-7 và 4 nhóm quy tắc nâng cao; đã đạt **100,0% precision, 100,0% recall (26/26 — 40/40đ)** phần bắt buộc và **100,0% recall (5/5)** phần điểm cộng (precision 45,5%, có 6 cờ nhầm nâng caog) trên lô luyện `luyen/CAB-L01`) chạy trên `lo/CAB-B01` xuất `ket-qua/report_CAB-B01.csv`:
 
 | Phần | Số mục quét | Số cờ | Cờ mức cao |
 |---|---:|---:|---:|

@@ -16,6 +16,4 @@ Phạm vi theo `TEAM.md`: OMS cùng Nguyễn Hồ Bắc; phụ trách I-001–I-
 
 Ghế trẻ em và person cùng seat là hợp lệ; không được đếm mọi annotation như một người. Sơ đồ ghế lấy từ `so_do_ghe.json` của lô hiện tại, vì S1/S3 ở bên phải ảnh camera trần. Cờ phủ cổ tay cần mở ảnh kiểm pixel dây nhìn thấy, không tự xóa cả mặt nạ.
 
-## Xác nhận trước nộp
-
-Đây là bản tổng hợp theo phân công và bằng chứng có sẵn trong repo. Thành viên cần xem lại bằng chứng, xác nhận phần việc thực tế và tự điền Ô 5 tại `local/tu_cham_2A202603210.csv` trước khi nộp riêng qua LMS.
+## 
